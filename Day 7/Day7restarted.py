@@ -118,7 +118,7 @@ while "SHOVEL" not in known_locations or "X" not in known_locations:
                 something_happened = True
                 break
 
-            # TODO: Inference (3)
+            # Inference (3)
             if label_from not in relative_locations.keys():
                 continue
             for transitive_from in relative_locations[label_from].keys():
