@@ -46,10 +46,10 @@ for i in range(1, size * 2 - 2):
     for j in range(i):
         if 1 + j >= size or i - j >= size:
             continue
-        for light in neighbours:
+        for light in neighbours[grid[j][i - j]]:
             if light == grid[j][i - j - 1]:
                 continue
-            if grid[j][i - j] in neighbours[light] and grid[1 + j][i - j - 1] in neighbours[light]:
+            if grid[1 + j][i - j - 1] in neighbours[light]:
                 grid[1 + j][i - j] = light
                 break
 
