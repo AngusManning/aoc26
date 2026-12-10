@@ -1,3 +1,5 @@
+import time
+
 GRID_OFFSETS = [[-1,0], [0,1], [1,0], [0,-1]]
 def get_neighbour_coords(coord_from, direction, grid):
     offset = GRID_OFFSETS[direction]
@@ -53,12 +55,6 @@ def find_loop(i, j, loops):
 def deduce_traces(grid, connections, loops, part_two_deductions):
     # Array marking if a given trace has already been handled
     processed = [[False] * len(grid[0]) for x in range(len(grid))]
-
-    # print("\n".join(map(str, loops)))
-    # if part_two_deductions:
-    #     for i in range(len(grid)):
-    #         for j in range(len(grid[0])):
-    #             connect([i,j], connections, loops)
 
     something_happened = True
     while something_happened:
@@ -195,6 +191,7 @@ def print_time(grid):
     return time
 
 if __name__ == '__main__':
+    start_time = time.time()
     file = open("Input.txt")
     # file = open("Test.txt")
 
@@ -252,3 +249,5 @@ if __name__ == '__main__':
     print_grid(grid)
     print(f"\n{print_time(grid)=}")
 
+    length = time.time() - start_time
+    print(f"{length=}")
