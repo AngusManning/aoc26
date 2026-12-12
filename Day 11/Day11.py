@@ -1,4 +1,7 @@
 import re
+import time
+
+start_time = time.time()
 
 debug_print = False
 
@@ -44,9 +47,9 @@ for instruction in instructions:
             if debug_print: print(f"{match.group(1)} - acc: {acc} = {int(match.group(1)) - acc}")
             acc = int(match.group(1)) - acc
 
-print(acc)
+print(f"Part one: {acc}")
 
-print("\n\n##### PART TWO #####\n\n")
+if debug_print: print("\n\n##### PART TWO #####\n\n")
 
 valid = [(2026,2026)]
 
@@ -55,8 +58,7 @@ instructions.reverse()
 index = 1
 
 for instruction in instructions:
-    print(f"line {index} of {len(instructions)}")
-    print(len(valid))
+    if debug_print: print(f"line {index} of {len(instructions)}")
     index += 1
     add_match = add_re.match(instruction)
     sub_match = sub_re.match(instruction)
@@ -137,19 +139,22 @@ for instruction in instructions:
     while len(temp_valid) > 0:
         range_b = temp_valid.pop(0)
         if range_a[1] + 1 >= range_b[0]:
-            print(f"{range_a} - {range_b}")
+            if debug_print: print(f"{range_a} - {range_b}")
             range_a = (range_a[0], range_b[1])
-            print(range_a)
+            if debug_print: print(range_a)
         else:
             valid.append(range_a)
             range_a = range_b
 
     valid.append(range_a)
 
-print(f"{valid=}")
+if debug_print: print(f"{valid=}")
 
 count = 0
 for range in valid:
     count += range[1] - range[0] + 1
 
-print(f"{count=}")
+print(f"Part two: {count}")
+
+length = time.time() - start_time
+print(f"Execution time: {length:.2}s")
